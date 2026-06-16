@@ -4,6 +4,7 @@ import java.sql.Date;
 import java.time.LocalDate;
 import java.util.List;
 
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -69,9 +70,14 @@ public class EmployeeController {
             return employeeService.save(employeeDTO);
     }
 
-    @PutMapping()
-    public String updateEmployee(){
-        return "Employee from udpate";
+    @PutMapping(path = "/{employeeId}")
+    public EmployeeDTO updateEmployee(@RequestBody EmployeeDTO employeeDTO, @PathVariable Long employeeId){
+        return employeeService.updateEmployee(employeeId,employeeDTO);
+    }
+
+    @DeleteMapping(path = "/{EmployeeId}")
+    public boolean deleteEmployeeById(@PathVariable Long EmployeeId){
+        return employeeService.deleteEmployeeById(EmployeeId);
     }
 
 }

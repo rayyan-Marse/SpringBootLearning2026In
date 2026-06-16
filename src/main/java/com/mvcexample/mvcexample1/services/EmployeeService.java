@@ -46,4 +46,18 @@ public class EmployeeService {
         return modelMapper.map(employeeEntity2,EmployeeDTO.class);
     }
 
+    public EmployeeDTO updateEmployee(Long employeeId, EmployeeDTO employeeDTO) {
+        EmployeeEntity employeeEntity = modelMapper.map(employeeDTO,EmployeeEntity.class);
+        employeeEntity.setId(employeeId);
+        EmployeeEntity returnEmployeeEntity = employeeRespository.save(employeeEntity);
+        return modelMapper.map(returnEmployeeEntity,EmployeeDTO.class);
+    }
+
+    public boolean deleteEmployeeById(Long employeeId) {
+        boolean exist = employeeRespository.existsById(employeeId);
+        employeeRespository.deleteById(employeeId);
+        if(exist)return true;
+        return false;
+    }
+
 }
